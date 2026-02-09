@@ -7,6 +7,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -21,8 +22,10 @@ import com.example.chatinterface.model.ChatMessage
 @Composable
 fun MessageInputBar(
     replyingTo: ChatMessage?,
+    chatName: String,
     onCancelReply: () -> Unit,
-    onSend: (String) -> Unit
+    onSend: (String) -> Unit,
+    onCreateProposal: () -> Unit
 ) {
     var text by remember { mutableStateOf("") }
 
@@ -42,7 +45,7 @@ fun MessageInputBar(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Replying to ${if (replyingTo.isMe) "You" else "A2D Nandha"}",
+                            text = "Replying to ${if (replyingTo.isMe) "You" else chatName}",
                             fontWeight = FontWeight.Bold,
                             fontSize = 12.sp,
                             color = Color(0xFF6C63FF)
@@ -83,6 +86,21 @@ fun MessageInputBar(
                     cursorColor = Color(0xFF6C63FF)
                 )
             )
+
+            Spacer(modifier = Modifier.width(8.dp))
+
+            IconButton(
+                onClick = onCreateProposal,
+                modifier = Modifier
+                    .size(48.dp)
+                    .background(Color(0xFF6C63FF), CircleShape)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Add,
+                    contentDescription = "Create Proposal",
+                    tint = Color.White
+                )
+            }
 
             Spacer(modifier = Modifier.width(8.dp))
 
