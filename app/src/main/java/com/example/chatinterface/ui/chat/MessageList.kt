@@ -29,6 +29,7 @@ fun MessagesList(
         items(messages) { message ->
             MessageBubble(
                 message = message,
+                allMessages = messages,
                 onSwipeToReply = { onReply(message) }
             )
         }

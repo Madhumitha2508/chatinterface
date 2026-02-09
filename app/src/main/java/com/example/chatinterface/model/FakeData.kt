@@ -41,21 +41,75 @@ object FakeData {
 
     private val messages = mutableMapOf(
         "chat_1" to mutableListOf(
-            ChatMessage(UUID.randomUUID().toString(), "Hey, Congratulation for order", false, "8:11 pm"),
-            ChatMessage(UUID.randomUUID().toString(), "Hey! Where are you now?", true, "8:12 pm"),
-            ChatMessage(UUID.randomUUID().toString(), "I'm coming, just wait...", false, "8:13 pm")
+            ChatMessage(
+                id = UUID.randomUUID().toString(),
+                text = "Hey, Congratulation for order",
+                senderId = "other",
+                receiverId = "me",
+                timeFormatted = "8:11 pm"
+            ),
+            ChatMessage(
+                id = UUID.randomUUID().toString(),
+                text = "Hey! Where are you now?",
+                senderId = "me",
+                receiverId = "other",
+                timeFormatted = "8:12 pm"
+            ),
+            ChatMessage(
+                id = UUID.randomUUID().toString(),
+                text = "I'm coming, just wait...",
+                senderId = "other",
+                receiverId = "me",
+                timeFormatted = "8:13 pm"
+            )
         ),
         "chat_2" to mutableListOf(
-            ChatMessage(UUID.randomUUID().toString(), "Hi John!", true, "7:40 pm"),
-            ChatMessage(UUID.randomUUID().toString(), "See you tomorrow", false, "7:45 pm")
+            ChatMessage(
+                id = UUID.randomUUID().toString(),
+                text = "Hi John!",
+                senderId = "me",
+                receiverId = "other",
+                timeFormatted = "7:40 pm"
+            ),
+            ChatMessage(
+                id = UUID.randomUUID().toString(),
+                text = "See you tomorrow",
+                senderId = "other",
+                receiverId = "me",
+                timeFormatted = "7:45 pm"
+            )
         ),
         "chat_3" to mutableListOf(
-            ChatMessage(UUID.randomUUID().toString(), "Where have you been?", true, "8:00 pm"),
-            ChatMessage(UUID.randomUUID().toString(), "I'm waiting.", false, "8:13 pm")
+            ChatMessage(
+                id = UUID.randomUUID().toString(),
+                text = "Where have you been?",
+                senderId = "me",
+                receiverId = "other",
+                timeFormatted = "8:00 pm"
+            ),
+            ChatMessage(
+                id = UUID.randomUUID().toString(),
+                text = "I'm waiting.",
+                senderId = "other",
+                receiverId = "me",
+                timeFormatted = "8:13 pm"
+            )
         ),
         "chat_4" to mutableListOf(
-            ChatMessage(UUID.randomUUID().toString(), "Let's catch up.", true, "7:00 pm"),
-            ChatMessage(UUID.randomUUID().toString(), "Ill be Back", false, "7:45 pm")
+            ChatMessage(
+                id = UUID.randomUUID().toString(),
+                text = "Let's catch up.",
+                senderId = "me",
+                receiverId = "other",
+                timeFormatted = "7:00 pm"
+            ),
+            ChatMessage(
+                id = UUID.randomUUID().toString(),
+                text = "Ill be Back",
+                senderId = "other",
+                receiverId = "me",
+                timeFormatted = "7:45 pm"
+            )
         )
     )
 

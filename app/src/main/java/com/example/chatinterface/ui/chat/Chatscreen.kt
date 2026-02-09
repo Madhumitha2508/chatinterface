@@ -22,11 +22,14 @@ import com.example.chatinterface.viewModel.ChatViewModel
 @Composable
 fun ChatScreen(
     chatId: String?,
+    chatNameParam: String?,
     viewModel: ChatViewModel = viewModel(),
     onBack: () -> Unit = {}
 ) {
     LaunchedEffect(chatId) {
-        chatId?.let { viewModel.initChat(it) }
+        chatId?.let { 
+            viewModel.initChat(it, chatNameParam ?: "Chat") 
+        }
     }
 
     val messages by viewModel.messages.collectAsState()
@@ -35,7 +38,6 @@ fun ChatScreen(
     
     var isProfileExpanded by remember { mutableStateOf(false) }
 
-    // Handle back button when profile is expanded
     BackHandler(enabled = isProfileExpanded) {
         isProfileExpanded = false
     }
@@ -66,16 +68,19 @@ fun ChatScreen(
 
             MessageInputBar(
                 replyingTo = replyingTo,
+                chatName = chatName,
                 onCancelReply = {
                     viewModel.setReplyingTo(null)
                 },
                 onSend = { text ->
                     viewModel.sendMessage(text)
+                },
+                onCreateProposal = {
+                    // Handle Create Proposal action here
                 }
             )
         }
 
-        // WhatsApp-like Profile Zoom Overlay
         AnimatedVisibility(
             visible = isProfileExpanded,
             enter = fadeIn() + scaleIn(),

@@ -14,6 +14,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -24,18 +26,24 @@ import kotlin.math.roundToInt
 @Composable
 fun MessageBubble(
     message: ChatMessage,
+    allMessages: List<ChatMessage>,
     onSwipeToReply: () -> Unit = {}
 ) {
+    val isMe = message.isMe
     val offsetX = remember { Animatable(0f) }
     val scope = rememberCoroutineScope()
     val swipeThreshold = 100f
+
+    // Find the message being replied to
+    val repliedMessage = remember(message.replyToId, allMessages) {
+        allMessages.find { it.id == message.replyToId }
+    }
 
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .padding(6.dp)
     ) {
-        // Reply Icon (Visible when swiping)
         if (offsetX.value > 0) {
             Icon(
                 imageVector = Icons.Default.Reply,
@@ -70,53 +78,55 @@ fun MessageBubble(
                         }
                     }
                 ),
-            horizontalArrangement = if (message.isMe) Arrangement.End else Arrangement.Start
+            horizontalArrangement = if (isMe) Arrangement.End else Arrangement.Start
         ) {
             Column(
                 modifier = Modifier
                     .background(
-                        if (message.isMe) Color(0xFF6C63FF) else Color.White,
+                        if (isMe) Color(0xFF6C63FF) else Color.White,
                         RoundedCornerShape(16.dp)
                     )
                     .padding(12.dp)
                     .widthIn(max = 260.dp)
             ) {
-                // Display replied message if exists
-                if (message.replyTo != null) {
+                // --- Quotation Box for Replies ---
+                if (repliedMessage != null) {
                     Column(
                         modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 8.dp)
                             .background(
-                                Color.Black.copy(alpha = 0.1f),
-                                RoundedCornerShape(8.dp)
+                                color = if (isMe) Color.Black.copy(alpha = 0.1f) else Color.LightGray.copy(alpha = 0.3f),
+                                shape = RoundedCornerShape(8.dp)
                             )
                             .padding(8.dp)
-                            .fillMaxWidth()
                     ) {
                         Text(
-                            text = if (message.replyTo.isMe) "You" else "A2D Nandha",
-                            fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
-                            fontSize = 12.sp,
-                            color = if (message.isMe) Color.White else Color(0xFF6C63FF)
+                            text = if (repliedMessage.isMe) "You" else "Other",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 11.sp,
+                            color = if (isMe) Color.White else Color(0xFF6C63FF)
                         )
                         Text(
-                            text = message.replyTo.text,
-                            maxLines = 1,
+                            text = repliedMessage.text,
                             fontSize = 12.sp,
-                            color = if (message.isMe) Color.White.copy(alpha = 0.7f) else Color.Gray
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                            color = if (isMe) Color.White.copy(alpha = 0.8f) else Color.Gray
                         )
                     }
-                    Spacer(modifier = Modifier.height(4.dp))
                 }
+                // ---------------------------------
 
                 Text(
                     text = message.text,
-                    color = if (message.isMe) Color.White else Color.Black
+                    color = if (isMe) Color.White else Color.Black
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = message.time,
+                    text = message.timeFormatted,
                     fontSize = 10.sp,
-                    color = if (message.isMe) Color.White.copy(alpha = 0.7f) else Color.Gray,
+                    color = if (isMe) Color.White.copy(alpha = 0.7f) else Color.Gray,
                     modifier = Modifier.align(Alignment.End)
                 )
             }
